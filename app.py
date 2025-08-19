@@ -2,10 +2,10 @@ from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
-# In-memory data stores (can replace with SQLite later)
+# In-memory data stores
 menu_items = []
 bookings = []
-visits = 5  # Hardcoded loyalty count for simplicity
+visits = 5 
 
 @app.route("/")
 def index():
