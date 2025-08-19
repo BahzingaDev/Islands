@@ -1,0 +1,20 @@
+<!-- templates/loyalty.html -->
+{% extends "base.html" %}
+
+{% block title %}Loyalty – Islands{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Loyalty Program</h1>
+
+<p>Welcome back, loyal customer!</p>
+
+<p>You have visited us <strong>{{ visits }}</strong> times.</p>
+
+{% if visits >= 6 %}
+    <div class="alert alert-success">🎉 You qualify for a discount on your next visit!</div>
+{% else %}
+    <div class="alert alert-info">
+        Visit {{ 6 - visits }} more time{{ 's' if (6 - visits) > 1 else '' }} to earn your reward!
+    </div>
+{% endif %}
+{% endblock %}
